@@ -1,7 +1,7 @@
 // Feasibility probe: synthetic fixtures only; not an application or general parser.
 use std::{env, error::Error, fs, io::Write};
 
-const PAYLOAD: &[u8] = br#"JiafengProof:{"v":0,"issuer":"synthetic-device-A","event":"synthetic-event-1"}"#;
+const PAYLOAD: &[u8] = br#"aSealProof:{"v":0,"issuer":"synthetic-device-A","event":"synthetic-event-1"}"#;
 
 fn crc32(bytes: &[u8]) -> u32 {
     let mut crc = !0u32;
@@ -32,7 +32,7 @@ fn png(input: &[u8]) -> Result<Vec<u8>, Box<dyn Error>> {
             if len != 0 || end != input.len() {
                 return Err("unexpected IEND/trailer".into());
             }
-            let mut data = b"JiafengProof\0".to_vec();
+            let mut data = b"aSealProof\0".to_vec();
             data.extend_from_slice(PAYLOAD);
             let mut chunk = b"tEXt".to_vec();
             chunk.extend_from_slice(&data);
@@ -83,7 +83,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         if !fs::metadata(path)?.is_file() {
             return Err("base file required".into());
         }
-        let stream = format!("{path}:JiafengProof");
+        let stream = format!("{path}:aSealProof");
         let mut file = fs::OpenOptions::new().write(true).create_new(true).open(&stream)?;
         file.write_all(PAYLOAD)?;
         file.sync_all()?;

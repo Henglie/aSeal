@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="assets/icon-256.png" width="160" alt="Jiafeng project icon: a red crown wax-seal badge">
+  <img src="assets/icon-256.png" width="160" alt="aSeal project icon: a red crown wax-seal badge">
 </div>
 
-# Jiafeng
+# aSeal
 
 [简体中文](README.md)
 
 **Status: half-finished experimental project, paused.** This repository contains only feasibility research documents and probes on synthetic samples. There is no product program, installer or usable interface yet; the reserved versions `0.0.1` (internal test) and `0.1.0` (first stable) have not been released.
 
-Jiafeng is a Windows-oriented **file traceability watermark** experiment: keep a file's original content and normal usability while letting supported files automatically carry an offline-readable, verifiable machine-code record when they pass through a machine. The idea comes from publicly documented file-marking research (reference samples from Red Star OS); this project is an independent technical study and is not affiliated with that system.
+aSeal is a Windows-oriented **file traceability watermark** experiment: keep a file's original content and normal usability while letting supported files automatically carry an offline-readable, verifiable machine-code record when they pass through a machine. The idea comes from publicly documented file-marking research (reference samples from Red Star OS); this project is an independent technical study and is not affiliated with that system.
 
 - **North star: a traceability scheme that is as compatible with as many files as possible.** Success means that, for files in the explicitly supported scope, passing through the machine automatically leaves a readable, verifiable machine-code record while the original content and usability are preserved.
 - **Red lines: do not touch privacy, do not damage the file's original integrity.** All processing stays local with no network access or data collection. File bytes and hashes may change, but text, pixels, audio and video content must remain usable.
@@ -32,7 +32,7 @@ Jiafeng is a Windows-oriented **file traceability watermark** experiment: keep a
 Full evidence is stored as four JSON summaries in [docs/evidence](docs/evidence); rationale and sources are in the [feasibility report](docs/feasibility.md) (Chinese). All experiments use synthetic files and the demo value `synthetic-device-A`; no real device identifiers are read and no real user files are modified.
 
 - **Rust probe**: compiles, links and runs with `-D warnings`; Rust writes a PNG `tEXt` chunk, a JPEG `COM` segment and an NTFS ADS, while Python performs independent reading plus the DOCX / AVI experiments.
-- **PNG**: after adding a `JiafengProof` text chunk, pixels are identical; removing the added chunk restores the original file byte for byte.
+- **PNG**: after adding a `aSealProof` text chunk, pixels are identical; removing the added chunk restores the original file byte for byte.
 - **JPEG**: after adding a `COM` segment, decoded pixels are identical without re-encoding; removal restores the original bytes exactly.
 - **DOCX**: written through standard custom properties (`docProps/custom.xml` plus OPC relationships and content type); ZIP CRC, body text and original content parts pass checks. Opening in Word / WPS was not tested.
 - **AVI**: on a simple AVI 1.0 sample, a `JUNK` chunk is appended and the RIFF length updated; three decoded frames match, original body and index bytes are unchanged, and the change can be undone byte for byte. The sample is MJPEG without audio.

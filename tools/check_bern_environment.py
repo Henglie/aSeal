@@ -20,7 +20,7 @@ def main():
     args = parser.parse_args()
     if not args.temp_root.is_dir():
         raise RuntimeError("existing temporary parent required")
-    root = Path(tempfile.mkdtemp(prefix="jiafeng-bern-", dir=args.temp_root))
+    root = Path(tempfile.mkdtemp(prefix="aseal-bern-", dir=args.temp_root))
     subprocess.run([args.gh, "release", "download", TAG, "--repo", "AimesSoft/Bern", "--pattern", ASSET, "--dir", str(root)], check=True, timeout=120)
     digest = hashlib.sha256((root / ASSET).read_bytes()).hexdigest()
     if digest != SHA256:

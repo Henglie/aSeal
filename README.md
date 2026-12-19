@@ -2,7 +2,7 @@
   <img src="assets/icon-256.png" width="160" alt="加封项目图标：红色皇冠蜡封徽章">
 </div>
 
-# 加封 · Jiafeng
+# 加封 · aSeal
 
 [English](README.en.md)
 
@@ -32,7 +32,7 @@
 完整证据保存在 [docs/evidence](docs/evidence) 的 4 份 JSON 摘要中，原理与来源见 [可行性报告](docs/feasibility.md)。所有实验只使用合成文件和演示值 `synthetic-device-A`，不读取真实设备信息，不修改真实用户文件。
 
 - **Rust 探针**：启用 `-D warnings` 编译、链接并运行通过；Rust 写入 PNG `tEXt` 块、JPEG `COM` 段与 NTFS ADS，Python 负责独立读取和 DOCX／AVI 实验。
-- **PNG**：新增 `JiafengProof` 文本块后像素完全相同；移除新增块后与原始文件逐字节一致。
+- **PNG**：新增 `aSealProof` 文本块后像素完全相同；移除新增块后与原始文件逐字节一致。
 - **JPEG**：新增 `COM` 段后解码像素相同、未重编码；移除后逐字节还原。
 - **DOCX**：通过标准自定义属性（`docProps/custom.xml` 及 OPC 关系、内容类型）写入，ZIP CRC、正文与原内容部件检查通过；Word／WPS 实际打开未测。
 - **AVI**：对简单 AVI 1.0 样本追加 `JUNK` 块并更新 RIFF 长度，三帧解码结果一致、原主体与索引字节不变、可逐字节撤销；样本为 MJPEG、无音轨。

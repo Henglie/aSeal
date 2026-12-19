@@ -13,7 +13,7 @@ def main():
     args = parser.parse_args()
     if not args.temp_root.is_dir():
         raise RuntimeError("existing temporary parent required")
-    root = Path(tempfile.mkdtemp(prefix="jiafeng-copy-hook-", dir=args.temp_root))
+    root = Path(tempfile.mkdtemp(prefix="aseal-copy-hook-", dir=args.temp_root))
     binary = root / "copy_hook_probe.exe"
     subprocess.run([args.rustc, "--edition=2021", "-D", "warnings", str(Path(__file__).with_name("copy_hook_probe.rs")), "-o", str(binary)], check=True)
     completed = subprocess.run([str(binary), str(root)], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30, check=True)

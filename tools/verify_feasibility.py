@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--rustc", required=True)
     args = parser.parse_args()
     require(args.temp_root.is_dir(), "existing temp parent required")
-    root = Path(tempfile.mkdtemp(prefix="jiafeng-feasibility-", dir=args.temp_root))
+    root = Path(tempfile.mkdtemp(prefix="aseal-feasibility-", dir=args.temp_root))
     binary = root / "research_probe.exe"
     subprocess.run([args.rustc, "--edition=2021", "-D", "warnings", str(Path(__file__).with_name("research_probe.rs")), "-o", str(binary)], check=True)
     result = {"date": "2026-12-09", "scope": "synthetic fixtures only; not application acceptance", "checks": {"rust_compile": True}}
@@ -85,19 +85,19 @@ def main():
             after.load()
             require(before.mode == after.mode and before.size == after.size and before.tobytes() == after.tobytes(), f"{mode}: decoded pixels differ")
             if mode == "png":
-                marker = after.info.get("JiafengProof", "")
+                marker = after.info.get("aSealProof", "")
             else:
                 marker = after.info.get("comment", b"").decode("ascii")
         require("synthetic-device-A" in marker, f"{mode}: independent extraction failed")
         if mode == "png":
             chunks = list(png_chunks(data))
-            restored = data[:8] + b"".join(raw for kind, payload, raw in chunks if not (kind == b"tEXt" and payload.startswith(b"JiafengProof\0")))
+            restored = data[:8] + b"".join(raw for kind, payload, raw in chunks if not (kind == b"tEXt" and payload.startswith(b"aSealProof\0")))
             # Re-encode pixels without metadata: same pixels, watermark disappears.
             with Image.open(marked) as decoded:
                 clean = Image.frombytes(decoded.mode, decoded.size, decoded.tobytes())
             output = io.BytesIO()
             clean.save(output, format="PNG")
-            require(b"JiafengProof" not in output.getvalue(), "PNG metadata stripping failed")
+            require(b"aSealProof" not in output.getvalue(), "PNG metadata stripping failed")
             with Image.open(io.BytesIO(output.getvalue())) as stripped:
                 require(stripped.tobytes() == image.tobytes(), "PNG strip changed pixels")
             checks["png_same_pixels_after_marker_removal"] = True
@@ -106,7 +106,7 @@ def main():
             while data[pos:pos + 2] != b"\xff\xda":
                 size = struct.unpack_from(">H", data, pos + 2)[0]
                 end = pos + 2 + size
-                if data[pos:pos + 2] == b"\xff\xfe" and data[pos + 4:end].startswith(b"JiafengProof:"):
+                if data[pos:pos + 2] == b"\xff\xfe" and data[pos + 4:end].startswith(b"aSealProof:"):
                     break
                 pos = end
             restored = data[:pos] + data[end:]
@@ -127,11 +127,11 @@ def main():
     type_ns = "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"
     content_ns = "http://schemas.openxmlformats.org/package/2006/content-types"
     properties = ET.Element(f"{{{custom_ns}}}Properties")
-    prop = ET.SubElement(properties, f"{{{custom_ns}}}property", {"fmtid": "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}", "pid": "2", "name": "JiafengProof"})
+    prop = ET.SubElement(properties, f"{{{custom_ns}}}property", {"fmtid": "{D5CDD505-2E9C-101B-9397-08002B2CF9AE}", "pid": "2", "name": "aSealProof"})
     ET.SubElement(prop, f"{{{type_ns}}}lpwstr").text = "synthetic-device-A"
     parts["docProps/custom.xml"] = ET.tostring(properties, encoding="utf-8", xml_declaration=True)
     rels = ET.fromstring(parts["_rels/.rels"])
-    ET.SubElement(rels, f"{{{rel_ns}}}Relationship", {"Id": "rIdJiafengProof", "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties", "Target": "docProps/custom.xml"})
+    ET.SubElement(rels, f"{{{rel_ns}}}Relationship", {"Id": "rIdaSealProof", "Type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties", "Target": "docProps/custom.xml"})
     parts["_rels/.rels"] = ET.tostring(rels, encoding="utf-8", xml_declaration=True)
     types = ET.fromstring(parts["[Content_Types].xml"])
     ET.SubElement(types, f"{{{content_ns}}}Override", {"PartName": "/docProps/custom.xml", "ContentType": "application/vnd.openxmlformats-officedocument.custom-properties+xml"})
@@ -164,7 +164,7 @@ def main():
     source_hashes[source] = sha(original)
     require(original[:4] == b"RIFF" and original[8:12] == b"AVI ", "not AVI")
     require(struct.unpack_from("<I", original, 4)[0] == len(original) - 8, "not simple AVI 1.0")
-    payload = b"JiafengProof:synthetic-device-A"
+    payload = b"aSealProof:synthetic-device-A"
     extra = b"JUNK" + struct.pack("<I", len(payload)) + payload + b"\0" * (len(payload) % 2)
     marked.write_bytes(original[:4] + struct.pack("<I", len(original) + len(extra) - 8) + original[8:] + extra)
     frames = avi_frames(source)
@@ -190,13 +190,13 @@ def main():
     original = base.read_bytes()
     subprocess.run([str(binary), "ads", str(base)], check=True)
     require(base.read_bytes() == original, "ADS changed default stream")
-    require(b"synthetic-device-A" in Path(str(base) + ":JiafengProof").read_bytes(), "ADS missing")
+    require(b"synthetic-device-A" in Path(str(base) + ":aSealProof").read_bytes(), "ADS missing")
     with zipfile.ZipFile(root / "transfer.zip", "x") as archive:
         archive.write(base, "transferred.bin")
     with zipfile.ZipFile(root / "transfer.zip") as archive:
         archive.extract("transferred.bin", root)
     require((root / "transferred.bin").read_bytes() == original, "ZIP transfer content changed")
-    require(not Path(str(root / "transferred.bin") + ":JiafengProof").exists(), "unexpected ADS transfer")
+    require(not Path(str(root / "transferred.bin") + ":aSealProof").exists(), "unexpected ADS transfer")
     checks["ads_default_stream_unchanged_marker_readable"] = True
     checks["ordinary_python_zip_transfer_loses_ads"] = True
     for path, digest in source_hashes.items():
