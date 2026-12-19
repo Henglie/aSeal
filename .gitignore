@@ -1,0 +1,16 @@
+/target/
+/build/
+/dist/
+/artifacts/
+/.private/
+/PROGRESS.md
+/AGENTS.md
+/临时/
+/快照*/
+/node_modules/
+__pycache__/
+*.pyc
+*.exe
+*.pdb
+*.obj
+*.sys

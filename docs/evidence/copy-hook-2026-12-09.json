@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-09",
+  "checks": {
+    "scope": "own-process IAT only; no watermark or global deployment",
+    "copyfilew_intercepted": true,
+    "original_copy_content_preserved": true,
+    "failure_return_and_error_preserved": true,
+    "manual_read_write_bypasses_hook": true,
+    "child_process_not_hooked": true,
+    "hook_restored": true,
+    "hook_hits": 2
+  }
+}

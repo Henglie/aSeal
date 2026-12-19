@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-09",
+  "repository": "https://github.com/AimesSoft/Bern",
+  "release": "v0.5.1",
+  "source_snapshot": "7ea2942b910ed2a1c5c227e67a807cca2d1754dc",
+  "asset": "bern-x86_64-pc-windows-msvc.zip",
+  "sha256": "85f0f7f00b47fc985ba2b74a20a968f627826e5093aef2710ec7012ff95402ba",
+  "scope": "Normalized research summary; raw output location in PROGRESS.md",
+  "checks": {
+    "release_digest_matches": true,
+    "version_command_exit_code": 0,
+    "version_output": "bern 0.5.1",
+    "doctor_exit_code": 0,
+    "doctor_rust_prerequisite_ready": true,
+    "doctor_windows_prerequisites_ready": true,
+    "native_application_built": false,
+    "native_application_launched": false,
+    "cross_platform_validated": false
+  },
+  "notes": [
+    "Android SDK discovery failed in the current environment; this does not establish that the SDK is absent.",
+    "WebAssembly Rust target not installed.",
+    "doctor exit code zero does not imply that all platforms are ready.",
+    "CLI extracted into a fresh temporary directory; no global installation."
+  ]
+}

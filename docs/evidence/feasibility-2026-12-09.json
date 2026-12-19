@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-09",
+  "scope": "synthetic fixtures only; not application acceptance",
+  "checks": {
+    "rust_compile": true,
+    "png_same_pixels_after_marker_removal": true,
+    "png_changed_bytes_same_pixels_marker_read_exact_undo": true,
+    "jpeg_changed_bytes_same_pixels_marker_read_exact_undo": true,
+    "docx_custom_property_original_content_parts_and_text_preserved": true,
+    "docx_word_wps_gui_validated": false,
+    "avi_1_0_three_frames_identical_original_body_preserved_exact_undo": true,
+    "ordinary_zip_roundtrip_preserves_all_four_embedded_files": true,
+    "ads_default_stream_unchanged_marker_readable": true,
+    "ordinary_python_zip_transfer_loses_ads": true,
+    "all_four_original_fixtures_unmodified": true
+  }
+}

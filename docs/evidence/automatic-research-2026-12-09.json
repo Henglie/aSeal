@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "scope": "Documentation and scoped environment inspection; no driver build or load",
+  "requirements_confirmed": {
+    "preserve_content_not_file_hash": true,
+    "embed_machine_code": true,
+    "fully_automatic_system_level_processing": true
+  },
+  "proposed_architecture": [
+    "Windows FltMgr minifilter",
+    "Rust background service and format adapters",
+    "Bern management GUI, CLI, MCP stdio"
+  ],
+  "checks": {
+    "standard_windows_kits_fltkernel_header_found": false,
+    "standard_windows_kits_fltmgr_library_found": false,
+    "standard_windows_kits_inf2cat_found": false,
+    "inspected_sdk_include_contains_km": false,
+    "wdk_build_environment_established": false,
+    "rust_minifilter_built": false,
+    "driver_signed_or_loaded": false,
+    "read_before_copy_watermark_guarantee_validated": false,
+    "real_hardware_identity_algorithm_validated": false
+  },
+  "source_snapshots": {
+    "microsoft_windows_drivers_rs": "9fc8bd38387493522380ba407fccbe5c68a901d9",
+    "microsoft_windows_driver_samples": "bc620750290b6bd463a8168ade5e54255ab9cac7"
+  },
+  "remaining_product_decision": "Handling of unmarkable files or marking timeout: allow with explicit unmarked state versus fail controlled access",
+  "notes": [
+    "Windows Kits inspection is scoped; it does not prove the absence of every external, NuGet, or eWDK installation.",
+    "Generic Rust WDM/WDF support does not establish complete FltMgr minifilter support.",
+    "Previous user-mode fixture and Bern doctor results do not validate kernel-mode behavior."
+  ]
+}
